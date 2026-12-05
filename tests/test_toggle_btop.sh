@@ -73,7 +73,7 @@ done
 # A clean quit saves btop's settings, so the window is not force-closed.
 QUIT_CLEANLY=1 run_helper toggle-btop.sh Floating "$RUNTIME_CONFIG"
 [[ ! -s $LOG ]]
-grep -Fxq -- "-INT -u $(id -u) -f -- ^btop --config ${RUNTIME_CONFIG//./\\.}\$" \
+grep -Fxq -- "-INT -u $(id -u) -f -- ^btop --config ${RUNTIME_CONFIG//./\\.}( |\$)" \
   "$TEMP_ROOT/pkill.log"
 printf '[{"class":"org.omarchy.btop-activity","address":"0xabc"}]' >"$CLIENTS"
 
