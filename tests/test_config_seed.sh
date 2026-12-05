@@ -60,7 +60,7 @@ has 'disks_filter = "/home"'
 has 'save_config_on_exit = true'
 assert_managed_keys
 cmp "$USER_CONFIG" "$TEMP_ROOT/user.orig"
-grep -Fq -- "-f -- ^btop --config ${STATE_CONFIG//./\\.}\$" "$TEMP_ROOT/pkill.log"
+grep -Fq -- "-f -- ^btop --config ${STATE_CONFIG//./\\.}( |\$)" "$TEMP_ROOT/pkill.log"
 
 # Blank and missing user configs fall through to the packaged one.
 reset_case
