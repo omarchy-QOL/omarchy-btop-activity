@@ -27,4 +27,4 @@ if command -v nvim >/dev/null 2>&1; then
     nvim "+$target_line" "$bindings_file"
 fi
 
-exec omarchy-launch-config-editor "$bindings_file"
+exec omarchy-launch-editor "$bindings_file"
