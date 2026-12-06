@@ -181,6 +181,8 @@ Planned work stays at the top. Shipped entries come from
 
 | Release | Date       | What changed                                      |
 | ------- | ---------- | ------------------------------------------------- |
+| 0.2.9   | 2026-12-06 | follow the Omarchy theme in the btop window       |
+|         |            | open keybindings without nvim on Omarchy 4.6      |
 | 0.2.8   | 2026-11-08 | size bar icons like Omarchy 4.5 built-in icons    |
 | 0.2.7   | 2026-11-02 | keep private btop settings across reboots         |
 |         |            | compact the popup and simplify telemetry helpers  |

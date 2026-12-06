@@ -20,7 +20,7 @@ cat >"$MOCK_BIN/omarchy-launch-tui" <<'MOCK'
 #!/bin/bash
 printf '%s\n' "$*" >"$EDITOR_LOG"
 MOCK
-cat >"$MOCK_BIN/omarchy-launch-config-editor" <<'MOCK'
+cat >"$MOCK_BIN/omarchy-launch-editor" <<'MOCK'
 #!/bin/bash
 printf 'config %s\n' "$*" >"$EDITOR_LOG"
 MOCK

@@ -28,7 +28,7 @@ address=$(hyprctl clients -j | jq -r '
 if [[ -n $address ]]; then
   # btop saves settings only on a clean quit; closing the window kills it.
   pattern=$(sed 's/[][\.*^$+?(){}|]/\\&/g' <<<"$config")
-  pkill -INT -u "$(id -u)" -f -- "^btop --config $pattern\$" || true
+  pkill -INT -u "$(id -u)" -f -- "^btop --config $pattern( |\$)" || true
   for _ in {1..10}; do
     sleep 0.1
     hyprctl clients -j | jq -e --arg address "$address" \

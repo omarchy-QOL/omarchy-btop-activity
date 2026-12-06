@@ -2,6 +2,13 @@
 
 Notable changes to btop Activity are documented here.
 
+## 0.2.9 - 2026-12-06
+
+- Follow the Omarchy theme in the plugin's btop window again: started with
+  its private `--config`, btop 1.4.8 no longer finds `~/.config/btop/themes`.
+- Open the keybindings file with `omarchy-launch-editor`, since Omarchy 4.6
+  removed `omarchy-launch-config-editor`.
+
 ## 0.2.8 - 2026-11-08
 
 - Draw the CPU and Pulse glyphs and the invalid custom icon's `!` through the

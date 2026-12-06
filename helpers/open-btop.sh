@@ -33,4 +33,10 @@ hyprctl eval "
   ilyazar_btop_activity_rule = hl.window_rule({
     match = { class = '^org[.]omarchy[.]btop-activity$' }, $rules
   })"
-exec omarchy-launch-tui --app-id="$app_id" btop --config "$config"
+# With --config, btop looks for user themes only in --themes-dir, so the
+# private config would fall back to the builtin theme instead of Omarchy's
+# "current" one from ~/.config/btop/themes.
+themes_dir="${XDG_CONFIG_HOME:-$HOME/.config}/btop/themes"
+args=(--config "$config")
+[[ -d $themes_dir ]] && args+=(--themes-dir "$themes_dir")
+exec omarchy-launch-tui --app-id="$app_id" btop "${args[@]}"
