@@ -241,7 +241,7 @@ QtObject {
     var user = Quickshell.env("USER")
     // Ordinary btop has its own config and would lose unsaved edits.
     var pattern = "^btop --config "
-      + configPath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$"
+      + configPath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "( |$)"
     reloadProcess.command = user
       ? ["pkill", "-USR2", "-u", user, "-f", "--", pattern]
       : ["pkill", "-USR2", "-f", "--", pattern]

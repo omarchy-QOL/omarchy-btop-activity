@@ -73,7 +73,7 @@ done
 # A clean quit saves btop's settings, so the window is not force-closed.
 QUIT_CLEANLY=1 run_helper toggle-btop.sh Floating "$RUNTIME_CONFIG"
 [[ ! -s $LOG ]]
-grep -Fxq -- "-INT -u $(id -u) -f -- ^btop --config ${RUNTIME_CONFIG//./\\.}\$" \
+grep -Fxq -- "-INT -u $(id -u) -f -- ^btop --config ${RUNTIME_CONFIG//./\\.}( |\$)" \
   "$TEMP_ROOT/pkill.log"
 printf '[{"class":"org.omarchy.btop-activity","address":"0xabc"}]' >"$CLIENTS"
 
@@ -107,6 +107,12 @@ for mode in Floating Tiled; do
     grep -Fq 'tile = true' "$RULE_LOG"
   fi
 done
+
+# Omarchy's btop themes are passed on, since --config hides them from btop.
+mkdir -p "$TEMP_ROOT/config/btop/themes"
+run_helper open-btop.sh Floating "$RUNTIME_CONFIG"
+grep -Fxq "launch --app-id=org.omarchy.btop-activity btop --config $RUNTIME_CONFIG --themes-dir $TEMP_ROOT/config/btop/themes" "$LOG"
+rmdir "$TEMP_ROOT/config/btop/themes"
 
 # Bare keybindings reuse the current private config and the selected mode.
 printf '[]' >"$CLIENTS"
