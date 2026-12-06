@@ -108,6 +108,12 @@ for mode in Floating Tiled; do
   fi
 done
 
+# Omarchy's btop themes are passed on, since --config hides them from btop.
+mkdir -p "$TEMP_ROOT/config/btop/themes"
+run_helper open-btop.sh Floating "$RUNTIME_CONFIG"
+grep -Fxq "launch --app-id=org.omarchy.btop-activity btop --config $RUNTIME_CONFIG --themes-dir $TEMP_ROOT/config/btop/themes" "$LOG"
+rmdir "$TEMP_ROOT/config/btop/themes"
+
 # Bare keybindings reuse the current private config and the selected mode.
 printf '[]' >"$CLIENTS"
 printf '{"bar":{"layout":{"right":[{"id":"ilyazar.btop","windowMode":"Tiled"}]}}}' \
