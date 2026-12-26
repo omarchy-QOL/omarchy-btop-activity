@@ -15,5 +15,5 @@ fi
   exit 1
 }
 if [[ $2 == edit ]]; then
-  exec omarchy launch config-editor "$settings"
+  exec omarchy-launch-editor "$settings"
 fi
