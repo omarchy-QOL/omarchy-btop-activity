@@ -7,6 +7,8 @@ Notable changes to btop Activity are documented here.
 - Keep the interval, sorting, process tree and background you change inside
   btop. The next start of the shell put the old values back.
 - **Open settings file** stays usable while the editor is open.
+- Give btop your floating size when you open it tiled and switch to floating.
+  It covered the whole screen and the bar before.
 - Work on a cloned or replaced bar too. The icon did nothing there, because
   Omarchy gives plugins on such a bar no access to their own service.
 

@@ -101,11 +101,9 @@ for mode in Floating Tiled; do
   grep -Fxq "launch --app-id=org.omarchy.btop-activity btop --config $RUNTIME_CONFIG" "$LOG"
   [[ $(wc -l <"$LOG") -eq 1 ]]
   grep -Fq "class = '^org[.]omarchy[.]btop-activity$'" "$RULE_LOG"
-  if [[ $mode == Floating ]]; then
-    grep -Fq "tag = '+floating-window'" "$RULE_LOG"
-  else
-    grep -Fq 'tile = true' "$RULE_LOG"
-  fi
+  # Both open with the user's floating size; a tiled one is tiled afterwards.
+  grep -Fq "tag = '+floating-window'" "$RULE_LOG"
+  grep -Fq "'$mode' == 'Tiled' and hl.on('window.open'" "$RULE_LOG"
 done
 
 # Omarchy's btop themes are passed on, since --config hides them from btop.
@@ -120,7 +118,7 @@ printf '{"bar":{"layout":{"right":[{"id":"ilyazar.btop","windowMode":"Tiled"}]}}
   >"$TEMP_ROOT/config/omarchy/shell.json"
 run_helper toggle-btop.sh
 grep -Fxq "launch --app-id=org.omarchy.btop-activity btop --config $RUNTIME_CONFIG" "$LOG"
-grep -Fq 'tile = true' "$RULE_LOG"
+grep -Fq "'Tiled' == 'Tiled'" "$RULE_LOG"
 
 rm "$RUNTIME_CONFIG"
 if run_helper toggle-btop.sh 2>"$TEMP_ROOT/error"; then
