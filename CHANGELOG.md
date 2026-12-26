@@ -2,6 +2,14 @@
 
 Notable changes to btop Activity are documented here.
 
+## 0.3.0 - 2026-12-26
+
+- **Open settings file** works again on Omarchy 4.6, which removed the command
+  behind it.
+- **Keybindings** and **Open settings file** open in the editor you chose in
+  Omarchy. Keybindings used Neovim whenever it was installed, also with Plain,
+  the default of new Omarchy installs.
+
 ## 0.2.9 - 2026-12-06
 
 - Follow the Omarchy theme in the plugin's btop window again: started with

@@ -181,6 +181,8 @@ Planned work stays at the top. Shipped entries come from
 
 | Release | Date       | What changed                                      |
 | ------- | ---------- | ------------------------------------------------- |
+| 0.3.0   | 2026-12-26 | open files in your Omarchy default editor         |
+|         |            | fix Open settings file on Omarchy 4.6             |
 | 0.2.9   | 2026-12-06 | follow the Omarchy theme in the btop window       |
 |         |            | open keybindings without nvim on Omarchy 4.6      |
 | 0.2.8   | 2026-11-08 | size bar icons like Omarchy 4.5 built-in icons    |
