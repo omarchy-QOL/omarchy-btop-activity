@@ -2,6 +2,12 @@
 
 Notable changes to btop Activity are documented here.
 
+## Unreleased
+
+- Keep the interval, sorting, process tree and background you change inside
+  btop. The next start of the shell put the old values back.
+- **Open settings file** stays usable while the editor is open.
+
 ## 0.3.0 - 2026-12-26
 
 - **Open settings file** works again on Omarchy 4.6, which removed the command

@@ -29,7 +29,7 @@ reset_case() {
 
 run_service() {
   env PATH="$MOCK_BIN:$PATH" HOME="$TEMP_ROOT" \
-    SEED_DELETIONS="${SEED_DELETIONS:-0}" XDG_CONFIG_HOME="$TEMP_ROOT/config" XDG_STATE_HOME="$TEMP_ROOT/state" \
+    SEED_DELETIONS="${SEED_DELETIONS:-0}" SEED_EDIT="${SEED_EDIT:-0}" XDG_CONFIG_HOME="$TEMP_ROOT/config" XDG_STATE_HOME="$TEMP_ROOT/state" \
     SEED_OMARCHY_CONFIG="$PACKAGED_CONFIG" \
     QT_QPA_PLATFORM=offscreen QT_FORCE_STDERR_LOGGING=1 \
     timeout 8s quickshell --no-color -p "$SHELL_ROOT/shell.qml" \
@@ -95,5 +95,14 @@ reset_case
 printf 'source = user\n' >"$USER_CONFIG"
 SEED_DELETIONS=2 run_service
 has 'source = user'
+
+# Settings changed inside btop reach the plugin instead of being overwritten.
+reset_case
+printf 'source = user\n' >"$USER_CONFIG"
+SEED_EDIT=1 run_service
+grep -Fq 'taken {"updateMs":4321,"procSorting":"memory","procTree":false,"transparentBackground":false}' \
+  "$TEMP_ROOT/log"
+has 'update_ms = 4321'
+has 'proc_tree = false'
 
 printf 'ok - private btop config seeding\n'

@@ -25,6 +25,7 @@ QtObject {
   property bool configReady: false
   property string configError: ""
   property var _pendingConfig: null
+  property var _appliedConfig: null
   property bool _savingConfig: false
   property string _savingText: ""
   property bool _reloadAfterSave: false
@@ -72,6 +73,9 @@ QtObject {
     "chmod 0700 -- \"$state_dir\" || exit 24"
   ].join("\n")
 
+  // The managed settings were changed in btop itself, which saves on quit.
+  signal configEdited(var values)
+
   function setTelemetryDemand(owner, needed) {
     var users = _telemetryUsers.filter(function (user) { return user !== owner })
     if (needed) users.push(owner)
@@ -95,6 +99,34 @@ QtObject {
       procTree: tree,
       transparentBackground: transparentBackground
     }
+  }
+
+  function managedConfig(raw) {
+    function read(key) {
+      var match = new RegExp("^\\s*" + key
+        + "\\s*=\\s*(?:\"([^\"]*)\"|([^\\s#]+))", "m").exec(raw)
+      return match ? match[1] || match[2] : ""
+    }
+    function flag(key) {
+      var value = read(key).toLowerCase()
+      return value === "true" ? true : value === "false" ? false : null
+    }
+    var background = flag("theme_background")
+    try {
+      return validatedConfig(read("update_ms"), read("proc_sorting"),
+        flag("proc_tree"), background === null ? null : !background)
+    } catch (error) {
+      return null
+    }
+  }
+
+  function noticeEdits(raw) {
+    var values = managedConfig(raw)
+    if (values === null || _appliedConfig === null
+        || JSON.stringify(values) === JSON.stringify(_appliedConfig)) return
+    _appliedConfig = values
+    updateMs = values.updateMs
+    configEdited(values)
   }
 
   function patchConfig(raw, key, value) {
@@ -142,11 +174,13 @@ QtObject {
     if (_pendingConfig === null) {
       configReady = true
       configError = ""
+      noticeEdits(text)
       return
     }
 
     var values = _pendingConfig
     _pendingConfig = null
+    _appliedConfig = values
     text = patchConfig(text, "update_ms", String(values.updateMs))
     text = patchConfig(text, "proc_sorting", JSON.stringify(values.procSorting))
     text = patchConfig(text, "proc_tree", String(values.procTree))

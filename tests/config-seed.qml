@@ -7,10 +7,24 @@ QtObject {
   id: root
   property bool requested: false
   property int deletions: Quickshell.env("SEED_DELETIONS") | 0
+  property bool edit: Quickshell.env("SEED_EDIT") === "1"
+  property var taken: null
 
   // Keep the fixture away from the real packaged config.
   property Btop.Service service: Btop.Service {
     omarchyConfigPath: Quickshell.env("SEED_OMARCHY_CONFIG")
+  }
+
+  property Connections edits: Connections {
+    target: root.service
+    function onConfigEdited(values) { root.taken = values }
+  }
+
+  // What btop does when it quits: it writes a new file over the old one.
+  property Process btopQuit: Process {
+    command: ["sed", "-i", "s/^proc_tree = .*/proc_tree = false/;"
+      + "s/^update_ms = .*/update_ms = 4321/;"
+      + "s/^theme_background = .*/theme_background = true/", root.service.configPath]
   }
 
   property Process remove: Process {
@@ -35,7 +49,14 @@ QtObject {
       } else if (!root.service.configExists) {
         if (!root.remove.running)
           root.requested = false
+      } else if (root.edit) {
+        root.edit = false
+        root.taken = null
+        root.btopQuit.running = true
+      } else if (Quickshell.env("SEED_EDIT") === "1" && root.taken === null) {
+        return
       } else {
+        if (root.taken) console.log("taken " + JSON.stringify(root.taken))
         console.log("ok - config ready")
         Qt.quit()
       }

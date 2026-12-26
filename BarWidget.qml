@@ -276,6 +276,12 @@ Panel {
     }
 
     function persistPluginSetting(name, value) {
+        var values = {};
+        values[name] = value;
+        persistPluginSettings(values);
+    }
+
+    function persistPluginSettings(values) {
         if (!bar || !bar.shell || typeof bar.shell.updateEntryInline !== "function")
             return;
         var entry = {
@@ -284,7 +290,8 @@ Panel {
         for (var key in settings)
             if (key !== "id")
                 entry[key] = settings[key];
-        entry[name] = value;
+        for (var name in values)
+            entry[name] = values[name];
         settings = entry;
         bar.shell.updateEntryInline(moduleName, entry);
     }
@@ -519,6 +526,11 @@ Panel {
         target: root.activity
         function onConfigBusyChanged() {
             Qt.callLater(root.syncBtopConfig);
+        }
+        function onConfigEdited(values) {
+            // A choice made in the panel meanwhile is newer.
+            if (root.configSynced)
+                root.persistPluginSettings(values);
         }
         function onConfigExistsChanged() {
             // Seed a deleted config now, so the bare shortcut keeps working.
