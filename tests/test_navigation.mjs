@@ -98,3 +98,15 @@ test('right on Back does nothing; confirmation navigation stays unchanged', () =
   context.moveCursor(-1, 0)
   assert.equal(context.creationIndex, 0)
 })
+
+test('the widget finds its service on a replacement bar too', () => {
+  const binding = source.match(/^    readonly property var activity: (.*)$/m)[1]
+  const own = {}, running = {}
+  const find = bar => vm.runInNewContext(binding, {
+    bar, moduleName: 'btop', Shared: { SharedService: { instance: running } },
+  })
+  assert.equal(find({ shell: { serviceFor: () => own } }), own)
+  assert.equal(find({ shell: { serviceFor: () => null } }), running)
+  assert.equal(find({ shell: null }), running)
+  assert.equal(find(null), null)
+})

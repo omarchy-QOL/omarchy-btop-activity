@@ -1,10 +1,15 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import "lib/service" as Shared
 import "lib/UpdateInterval.js" as UpdateInterval
 
 QtObject {
   id: root
+
+  Component.onCompleted: Shared.SharedService.instance = root
+  Component.onDestruction: if (Shared.SharedService.instance === root)
+    Shared.SharedService.instance = null
 
   property var _telemetryUsers: []
   property Telemetry telemetry: Telemetry {

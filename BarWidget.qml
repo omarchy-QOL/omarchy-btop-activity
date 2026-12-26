@@ -8,6 +8,7 @@ import qs.Commons
 import qs.Commons as Commons
 import qs.Ui
 import "components" as Components
+import "lib/service" as Shared
 import "lib/shortcuts" as Shortcuts
 import "lib/UpdateInterval.js" as UpdateInterval
 import "lib/BtopHumanizer.js" as BtopHumanizer
@@ -34,7 +35,8 @@ Panel {
     readonly property string leftClick: pluginSettings.values.leftClick
     property color shortcutColor: Commons.Color.foreground
 
-    readonly property var activity: bar && bar.shell ? bar.shell.serviceFor(moduleName) : null
+    // A replacement bar may not hand out services, serviceFor is null there.
+    readonly property var activity: bar ? bar.shell?.serviceFor(moduleName) || Shared.SharedService.instance : null
     readonly property color foreground: bar ? bar.barForeground : Commons.Color.foreground
     readonly property color dim: Qt.darker(foreground, 1.5)
     readonly property color urgent: bar ? bar.urgent : Commons.Color.urgent

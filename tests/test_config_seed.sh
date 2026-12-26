@@ -13,6 +13,7 @@ STATE_CONFIG="$TEMP_ROOT/state/omarchy-btop-activity/btop.conf"
 mkdir -p "$SHELL_ROOT/lib" "$SHELL_ROOT/tests" "$MOCK_BIN"
 cp "$PLUGIN_ROOT"/{Service,Telemetry}.qml "$SHELL_ROOT/"
 cp "$PLUGIN_ROOT"/lib/*.js "$SHELL_ROOT/lib/"
+cp -r "$PLUGIN_ROOT/lib/service" "$SHELL_ROOT/lib/"
 cp "$PLUGIN_ROOT/tests/config-seed.qml" "$SHELL_ROOT/tests/Probe.qml"
 printf '%s\n' 'import "tests" as Tests' 'Tests.Probe {}' >"$SHELL_ROOT/shell.qml"
 
