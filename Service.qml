@@ -223,6 +223,13 @@ QtObject {
     if (shouldReload) reloadBtop()
   }
 
+  // The watcher misses a deletion now and then, and btop would never open again.
+  function checkConfig() {
+    if (configBusy) return
+    configFile.reload()
+    configFile.waitForJob()
+  }
+
   function createConfig() {
     if (_creatingConfig || defaultConfigProcess.running) return
     _defaultConfigOutput = ""

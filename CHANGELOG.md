@@ -9,6 +9,8 @@ Notable changes to btop Activity are documented here.
 - **Open settings file** stays usable while the editor is open.
 - Give btop your floating size when you open it tiled and switch to floating.
   It covered the whole screen and the bar before.
+- Open btop again after its private settings file was deleted. Now and then the
+  plugin missed the deletion, and the icon did nothing until a restart.
 - Work on a cloned or replaced bar too. The icon did nothing there, because
   Omarchy gives plugins on such a bar no access to their own service.
 

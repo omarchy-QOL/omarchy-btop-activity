@@ -6,13 +6,16 @@ import ".." as Btop
 QtObject {
   id: root
   property bool requested: false
+  property bool looked: false
   property int deletions: Quickshell.env("SEED_DELETIONS") | 0
   property bool edit: Quickshell.env("SEED_EDIT") === "1"
   property var taken: null
+  readonly property bool blind: Quickshell.env("SEED_BLIND") === "1"
 
   // Keep the fixture away from the real packaged config.
   property Btop.Service service: Btop.Service {
     omarchyConfigPath: Quickshell.env("SEED_OMARCHY_CONFIG")
+    Component.onCompleted: if (root.blind) configFile.watchChanges = false
   }
 
   property Connections edits: Connections {
@@ -46,6 +49,11 @@ QtObject {
       } else if (root.deletions > 0 && root.service.configExists) {
         root.deletions--
         root.remove.running = true
+      } else if (root.blind && root.remove.running) {
+        return
+      } else if (root.blind && !root.looked) {
+        root.looked = true
+        root.service.checkConfig()
       } else if (!root.service.configExists) {
         if (!root.remove.running)
           root.requested = false

@@ -200,6 +200,7 @@ Panel {
     function launchWhenConfigReady(action) {
         if (!activity)
             return;
+        activity.checkConfig();
         if (!activity.configExists) {
             pendingLaunch = action;
             configSynced = false;
